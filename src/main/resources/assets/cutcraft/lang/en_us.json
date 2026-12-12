@@ -1,0 +1,11 @@
+{
+  "itemGroup.cutcraft": "Cut & Craft",
+  "block.cutcraft.mask_glass": "Mask Glass",
+  "item.cutcraft.selection_tool": "Selection Tool",
+  "item.cutcraft.pen_tool": "Pen Tool",
+  "item.cutcraft.rectangle_tool": "Rectangle Tool",
+  "item.cutcraft.hand_tool": "Hand Tool",
+  "item.cutcraft.zoom_tool": "Zoom Tool",
+  "item.cutcraft.razor_tool": "Razor Tool",
+  "item.cutcraft.time_stretch_tool": "Time Stretch Tool"
+}
