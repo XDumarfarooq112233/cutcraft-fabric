@@ -13,8 +13,9 @@
 ## Compile locally
 With JDK 25 and Gradle 9.5.1 installed: `gradle build` (jar in `build/libs/`) or `gradle runClient`.
 
-## Test first
-A successful build does not check the two time-dilation mixins (`tickNonPassenger`).
-Launch the game, join a world and cycle Time Stretch.
+## Changes
+- Time Stretch now stops time: right-click to stop, right-click again (or wait 30s) to resume.
+- Zoom Tool: mob death loot scales with mob size.
+- Selection Tool: carried blocks and mobs sync every tick.
 
 Controls, recipes and limits are the same as the NeoForge version's README.

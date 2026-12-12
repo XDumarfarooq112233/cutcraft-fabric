@@ -61,7 +61,7 @@ public final class Carry {
         target.setNoGravity(true);
         target.addTag(TAG);
         double distance = Math.max(2.0, player.getEyePosition().distanceTo(target.getBoundingBox().getCenter()));
-        HELD.put(player.getUUID(), new Held(target, distance, level.getGameTime(), hadNoGravity));
+        HELD.put(player.getUUID(), new Held(target, distance, Util.now(player), hadNoGravity));
         Util.damage(player.getItemInHand(hand), player, hand, 1);
         Util.sound(player, SoundEvents.ITEM_PICKUP, 0.8F);
         return true;
@@ -109,6 +109,8 @@ public final class Carry {
         e.setDeltaMovement(Vec3.ZERO);
         e.resetFallDistance();
         e.hurtMarked = true;
+        // Falling blocks normally send their position only once a second; send it every tick.
+        e.needsSync = true;
         Util.hud(player, "Selection: holding " + e.getName().getString() + " | Left-click to throw");
     }
 
@@ -122,7 +124,7 @@ public final class Carry {
         e.resetFallDistance();
         Vec3 velocity = new Vec3(0, -0.05, 0);
         if (thrown) {
-            long charge = Math.min(30, e.level().getGameTime() - held.since());
+            long charge = Math.min(30, Util.now(player) - held.since());
             velocity = player.getLookAngle().scale(0.8 + charge * 0.04);
             Util.sound(player, SoundEvents.SNOWBALL_THROW, 0.6F);
             player.stopUsingItem();
